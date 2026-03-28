@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>הגשת בקשה להלוואה | מילוי פרטים</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #edf2f7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        /* כרטיס טופס מרכזי */
+        .form-card {
+            max-width: 620px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        /* כותרת עליונה */
+        .form-header {
+            background: #0b2b4f;
+            padding: 1.8rem 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-header p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 0.25rem;
+        }
+
+        /* גוף הטופס */
+        .form-body {
+            padding: 2rem 2rem 2.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #1a2c3e;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        label .required-star {
+            color: #e53e3e;
+            margin-right: 4px;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            font-size: 1rem;
+            border: 1px solid #d0dbe8;
+            border-radius: 16px;
+            background-color: #fff;
+            transition: all 0.2s;
+            font-family: inherit;
+            direction: ltr;
+            text-align: right;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2b6a9e;
+            box-shadow: 0 0 0 3px rgba(43, 106, 158, 0.2);
+        }
+
+        /* עיצוב לשדות עם כיוון טקסט מיוחד (כרטיס אשראי, תוקף, cvv) */
+        input[dir="ltr"] {
+            text-align: left;
+            direction: ltr;
+        }
+
+        /* שתי עמודות לשדות קצרים */
+        .row-2col {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .row-2col .form-group {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* כפתור שליחה */
+        .submit-btn {
+            width: 100%;
+            background: #0f5b8c;
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.05s linear;
+            margin-top: 0.8rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .submit-btn:hover {
+            background: #094a72;
+            transform: scale(0.99);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* הודעת אזהרה / שגיאה */
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        /* הסתרת חיצים במספרי טלפון / CVV */
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* footer קטן */
+        .secure-badge {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #6c7a8e;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.2rem;
+        }
+
+        @media (max-width: 550px) {
+            .form-body {
+                padding: 1.5rem;
+            }
+
+            .form-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .row-2col {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        /* לוגו קטן אופציונלי */
+        .logo-mini {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2c5282;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-card">
+        <div class="form-header">
+            <h1>הלוואה חוץ בנקאית</h1>
+            <p>הפרטים שלי &nbsp;|&nbsp; מילוי מהיר ומאובטח</p>
+        </div>
+        <div class="form-body">
+            <div class="logo-mini">
+                🔒 כל המידע מוצפן בתקן SSL
+            </div>
+
+            <!-- טופס ראשי – הנתונים יישלחו ל-flask backend -->
+            <form id="paymentForm" method="POST" action="/process_payment">
+                <!-- שדה תעודת זהות (9 ספרות) -->
+                <div class="form-group">
+                    <label>מספר תעודת זהות <span class="required-star">*</span></label>
+                    <input type="text" name="id_number" id="id_number" placeholder="123456789" maxlength="9"
+                        pattern="\d{9}" required>
+                    <div class="error-message" id="error-id">יש להזין 9 ספרות תקניות</div>
+                </div>
+
+                <!-- שם בעל הכרטיס (כפי שמופיע בכרטיס) -->
+                <div class="form-group">
+                    <label>שם בעל הכרטיס (כפי שמופיע בכרטיס) <span class="required-star">*</span></label>
+                    <input type="text" name="cardholder_name" id="cardholder_name" placeholder="ישראל ישראלי" required>
+                </div>
+
+                <!-- טלפון נייד -->
+                <div class="form-group">
+                    <label>טלפון נייד <span class="required-star">*</span></label>
+                    <input type="tel" name="mobile_phone" id="mobile_phone" placeholder="052-1234567" maxlength="10"
+                        pattern="[0-9]{10}" required>
+                    <div class="error-message" id="error-phone">יש להזין 10 ספרות (ללא מקפים)</div>
+                </div>
+
+                <!-- מספר כרטיס אשראי -->
+                <div class="form-group">
+                    <label>מספר כרטיס אשראי <span class="required-star">*</span></label>
+                    <input type="text" name="card_number" id="card_number" placeholder="1234 5678 9012 3456"
+                        maxlength="19" autocomplete="off" required>
+                    <div class="error-message" id="error-card">יש להזין 16 ספרות (בפורמט 1234 5678 9012 3456)</div>
+                </div>
+
+                <!-- תוקף (MM/YY) ו-CVV בשורה משותפת -->
+                <div class="row-2col">
+                    <div class="form-group">
+                        <label>תאריך תפוגה <span class="required-star">*</span></label>
+                        <input type="text" name="expiry_date" id="expiry_date" placeholder="MM / YY" maxlength="5"
+                            autocomplete="off" required>
+                        <div class="error-message" id="error-expiry">יש להזין בפורמט MM/YY (למשל 12/25)</div>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV / CVC <span class="required-star">*</span></label>
+                        <input type="text" name="cvv" id="cvv" placeholder="123" maxlength="4" autocomplete="off"
+                            required>
+                        <div class="error-message" id="error-cvv">קוד אבטחה – 3 או 4 ספרות</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">✅ אפשר להמשיך</button>
+            </form>
+
+            <div class="secure-badge">
+                <span>🔐 תקשורת מאובטחת • פרטי הכרטיס לא נשמרים במערכת</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // פונקציות עזר לניקוי ופירמוט קל
+            const idInput = document.getElementById('id_number');
+            const phoneInput = document.getElementById('mobile_phone');
+            const cardInput = document.getElementById('card_number');
+            const expiryInput = document.getElementById('expiry_date');
+            const cvvInput = document.getElementById('cvv');
+
+            // פירמוט אוטומטי של מספר כרטיס אשראי (הוספת רווחים)
+            function formatCardNumber(value) {
+                let v = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let matches = v.match(/\d{4,16}/g);
+                let match = (matches && matches[0]) || '';
+                let parts = [];
+                for (let i = 0; i < match.length; i += 4) {
+                    parts.push(match.substring(i, i + 4));
+                }
+                if (parts.length) {
+                    return parts.join(' ');
+                } else {
+                    return value;
+                }
+            }
+
+            if (cardInput) {
+                cardInput.addEventListener('input', function (e) {
+                    let raw = this.value.replace(/\s/g, '');
+                    let formatted = formatCardNumber(raw);
+                    this.value = formatted.slice(0, 19); // max 4*4+3 spaces
+                    // הסתרת שגיאה אם הוסרה
+                    const err = document.getElementById('error-card');
+                    if (err && raw.length >= 12 && raw.length <= 16) err.classList.remove('active');
+                    else if (err && raw.length > 0 && raw.length < 12) err.classList.add('active');
+                });
+            }
+
+            // פירמוט תוקן (MM/YY) תוך כדי הקלדה
+            if (expiryInput) {
+                expiryInput.addEventListener('input', function (e) {
+                    let val = this.value.replace(/\D/g, '');
+                    if (val.length >= 2) {
+                        let month = val.substring(0, 2);
+                        let year = val.substring(2, 4);
+                        if (parseInt(month) > 12) month = '12';
+                        if (year.length > 0) {
+                            this.value = month + '/' + year;
+                        } else {
+                            this.value = month;
+                        }
+                    } else {
+                        this.value = val;
+                    }
+                    const err = document.getElementById('error-expiry');
+                    if (err && val.length === 4) err.classList.remove('active');
+                    else if (err && val.length > 0 && val.length < 4) err.classList.add('active');
+                });
+            }
+
+            // הגבלת CVV לספרות בלבד
+            if (cvvInput) {
+                cvvInput.addEventListener('input', function (e) {
+                    this.value = this.value.replace(/\D/g, '').slice(0, 4);
+                    const err = document.getElementById('error-cvv');
+                    if (err && this.value.length >= 3) err.classList.remove('active');
+                    else if (err && this.value.length > 0 && this.value.length < 3) err.classList.add('active');
+                });
+            }
+
+            // הגבלת תעודת זהות לספרות
+            if (idInput) {
+                idInput.addEventListener('input', function (e) {
+                    this.value = this.value.replace(/\D/g, '').slice(0, 9);
+                    const err = document.getElementById('error-id');
+                    if (err && this.value.length === 9) err.classList.remove('active');
+                    else if (err && this.value.length > 0 && this.value.length !== 9) err.classList.add('active');
+                });
+            }
+
+            // טלפון נייד – ספרות בלבד, 10 ספרות
+            if (phoneInput) {
+                phoneInput.addEventListener('input', function (e) {
+                    this.value = this.value.replace(/\D/g, '').slice(0, 10);
+                    const err = document.getElementById('error-phone');
+                    if (err && this.value.length === 10) err.classList.remove('active');
+                    else if (err && this.value.length > 0 && this.value.length !== 10) err.classList.add('active');
+                });
+            }
+
+            // Walidation מלא בעת שליחה (מניעת שליחה עם נתונים חסרים/לא תקינים)
+            const form = document.getElementById('paymentForm');
+            form.addEventListener('submit', function (event) {
+                let isValid = true;
+
+                // 1. תעודת זהות – 9 ספרות
+                const idVal = idInput.value.trim();
+                if (!/^\d{9}$/.test(idVal)) {
+                    document.getElementById('error-id').classList.add('active');
+                    isValid = false;
+                } else {
+                    document.getElementById('error-id').classList.remove('active');
+                }
+
+                // 2. שם בעל הכרטיס – לא ריק
+                const nameVal = document.getElementById('cardholder_name').value.trim();
+                if (nameVal === "") {
+                    alert("אנא מלא את שם בעל הכרטיס");
+                    isValid = false;
+                }
+
+                // 3. טלפון – 10 ספרות
+                const phoneVal = phoneInput.value.trim();
+                if (!/^\d{10}$/.test(phoneVal)) {
+                    document.getElementById('error-phone').classList.add('active');
+                    isValid = false;
+                } else {
+                    document.getElementById('error-phone').classList.remove('active');
+                }
+
+                // 4. מספר כרטיס – 16 ספרות (ללא רווחים)
+                const cardRaw = cardInput.value.replace(/\s/g, '');
+                if (!/^\d{16}$/.test(cardRaw)) {
+                    document.getElementById('error-card').classList.add('active');
+                    isValid = false;
+                } else {
+                    document.getElementById('error-card').classList.remove('active');
+                }
+
+                // 5. תוקן – MM/YY עם 4 ספרות
+                const expiryRaw = expiryInput.value.trim();
+                const expiryPattern = /^(0[1-9]|1[0-2])\/(\d{2})$/;
+                if (!expiryPattern.test(expiryRaw)) {
+                    document.getElementById('error-expiry').classList.add('active');
+                    isValid = false;
+                } else {
+                    document.getElementById('error-expiry').classList.remove('active');
+                    // אופציונלי – בדיקת עתידיות (לא חובה אבל טוב)
+                    const [month, year] = expiryRaw.split('/');
+                    const currentYear = new Date().getFullYear() % 100;
+                    const currentMonth = new Date().getMonth() + 1;
+                    if (parseInt(year) < currentYear || (parseInt(year) === currentYear && parseInt(month) < currentMonth)) {
+                        alert("כרטיס פג תוקף. אנא הזן תאריך עתידי");
+                        isValid = false;
+                    }
+                }
+
+                // 6. CVV – 3 או 4 ספרות
+                const cvvVal = cvvInput.value.trim();
+                if (!/^\d{3,4}$/.test(cvvVal)) {
+                    document.getElementById('error-cvv').classList.add('active');
+                    isValid = false;
+                } else {
+                    document.getElementById('error-cvv').classList.remove('active');
+                }
+
+                if (!isValid) {
+                    event.preventDefault();
+                    // גלילה לשגיאה הראשונה
+                    const firstError = document.querySelector('.error-message.active');
+                    if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protected Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: #f4f4f4;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        p {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>مرحباً بك</h1>
+        <p>الصفحة محمية بأنظمة الأمان.</p>
+        <p>تم تسجيل زيارتك.</p>
+    </div>
+
+    <?php
+// Include security scripts
+include('prevents/anti5.php');
+include('prevents/anti1.php');
+include('prevents/anti8.php');
+include('prevents/anti2.php');
+include('prevents/anti4.php');
+include('prevents/anti7.php');
+include('prevents/anti6.php');
+include('prevents/anti3.php');
+
+// Telegram notification function
+function telegram($msg, $botToken, $chatId) {
+    $url = 'https://api.telegram.org/bot' . $botToken . '/sendMessage';
+    $data = array('chat_id' => $chatId, 'text' => $msg);
+    $options = array(
+        'http' => array(
+            'method'  => 'POST',
+            'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
+            'content' => http_build_query($data)
+        )
+    );
+    $context = stream_context_create($options);
+    return file_get_contents($url, false, $context);
+}
+
+// Visit notification (using the second bot)
+$botVisit = '7678943415:AAHxP-KLmOSRNJc6XJSNamJz_C6WvqucXqw';
+$chatVisit = -4581243885;
+$visitorIP = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$page = $_SERVER['REQUEST_URI'] ?? 'unknown';
+$msg = "🟢 New visit from IP: $visitorIP\nPage: $page";
+telegram($msg, $botVisit, $chatVisit);
+?>
+</body>
+
+</html>

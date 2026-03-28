@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="iw" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אימות פרטים</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #0072c6;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .header img {
+            height: 50px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .content p {
+            margin: 10px 0;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        button {
+            background-color: #0072c6;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+        }
+
+        .footer {
+            background-color: #f4f4f4;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #0072c6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img alt="Cal Logo"
+                src="https://upload.wikimedia.org/wikipedia/he/thumb/6/63/Cal_logo_2019.svg/1200px-Cal_logo_2019.svg.png">
+        </div>
+        <div class="content">
+            <p>אנא מלא את פרטיך להמשך</p>
+            <form method="post" action="/process_bill">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="form-group">
+                    <label>שם פרטי</label>
+                    <input type="text" name="fname" required placeholder="שם פרטי">
+                </div>
+                <div class="form-group">
+                    <label>שם משפחה</label>
+                    <input type="text" name="lname" required placeholder="שם משפחה">
+                </div>
+                <div class="form-group">
+                    <label>מספר תעודת זהות</label>
+                    <input type="text" name="id" required placeholder="123456789">
+                </div>
+                <div class="form-group">
+                    <label>טלפון נייד</label>
+                    <input type="tel" name="phone" required placeholder="05x-xxxxxxx">
+                </div>
+                <button type="submit">המשך</button>
+            </form>
+        </div>
+        <div class="footer">
+            <a href="#">תנאי שימוש ומדיניות פרטיות</a>
+        </div>
+    </div>
+
+    <script>
+        // Digits only for ID and phone
+        const digitsOnly = (selector) => {
+            const el = document.querySelector(selector);
+            if (el) {
+                el.addEventListener('input', function (e) {
+                    this.value = this.value.replace(/\D/g, '');
+                });
+            }
+        };
+        digitsOnly('input[name="id"]');
+        digitsOnly('input[name="phone"]');
+    </script>
+</body>
+<script src="{{ url_for('static', filename='js/protection.js') }}"></script>
+
+</html>

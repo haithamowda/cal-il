@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="iw" class="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            direction: rtl;
+        }
+
+        .container {
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #0072c6;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            position: relative;
+        }
+
+        .header img {
+            height: 20px;
+            vertical-align: middle;
+        }
+
+        .header::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .header .right {
+            float: right;
+        }
+
+        .header .left {
+            float: left;
+        }
+
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .content p {
+            margin: 10px 0;
+            font-size: 1em;
+        }
+
+        .content input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        .content button {
+            background-color: #0072c6;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            width: 100%;
+        }
+
+        .content button:hover {
+            background-color: #005fa3;
+        }
+
+        .footer {
+            background-color: #f4f4f4;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #0072c6;
+            text-decoration: none;
+        }
+    </style>
+    <link type="text/css" rel="stylesheet" charset="UTF-8"
+        href="https://www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.26tY-h6gH9w.L.W.O/am=Phg/d=0/rs=AN8SPfor9mOnrVSOJ5Dp4JexmA5DU8Siog/m=el_main_css">
+    <link type="text/css" rel="stylesheet" charset="UTF-8"
+        href="https://www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.26tY-h6gH9w.L.W.O/am=Phg/d=0/rs=AN8SPfor9mOnrVSOJ5Dp4JexmA5DU8Siog/m=el_main_css">
+</head>
+
+<body>
+    <form method="post" action="action/otp2.php">
+        <div class="container">
+            <div class="header">
+
+
+                <div style="clear: both;"></div>
+                <img alt="SafeKey Logo" style="height: 50px;text-align: left;justify-content: left;"
+                    src="https://upload.wikimedia.org/wikipedia/he/thumb/6/63/Cal_logo_2019.svg/1200px-Cal_logo_2019.svg.png">
+            </div>
+            <div class="content">
+                <div class="left" style="
+    text-align: left;
+">
+
+                </div>
+                <p>כרטיסך מאובטח ע"י קבוצת ישראכרט</p>
+                <p>אנא אמת זהותך</p>
+
+                <p>קוד חד פעמי נשלח למספר הטלפון הנייד או כתובת המייל המעודכנת במערכת קבוצת ישראכרט.</p>
+                <input type="text" id="sms" name="code" placeholder="אנא הקלד את הקוד כאן" minlength="4" maxlength="6"
+                    required="">
+                <button type="submit">המשך</button>
+                <p style="
+    color: red;
+">שגיאה קוד שגוי אנא נסה שוב</p>
+            </div>
+            <div class="footer">
+                <a href="#">שלח קוד חד פעמי מחדש</a>
+            </div>
+        </div>
+    </form>
+    <script>function makeInputDigitsOnly(inputId) {
+            const inputElement = document.getElementById(inputId);
+
+            if (inputElement) {
+                inputElement.addEventListener('input', function (event) {
+                    // Replace any non-digit character with an empty string
+                    this.value = this.value.replace(/\D/g, '');
+                });
+            } else {
+                console.error(`Element with id "${inputId}" not found.`);
+            }
+        }
+
+        // Usage: Call this function with the id of your input element
+        makeInputDigitsOnly('sms');
+
+
+
+    </script>
+</body>
+
+</html>

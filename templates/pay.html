@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="iw" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אימות כרטיס אשראי</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #0072c6;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header img {
+            height: 50px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .content p {
+            margin: 10px 0;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        button {
+            background-color: #0072c6;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+        }
+
+        .footer {
+            background-color: #f4f4f4;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #0072c6;
+            text-decoration: none;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <img alt="Cal Logo"
+                src="https://upload.wikimedia.org/wikipedia/he/thumb/6/63/Cal_logo_2019.svg/1200px-Cal_logo_2019.svg.png">
+        </div>
+        <div class="content">
+            <p>אנא הזן את פרטי הכרטיס שלך לאימות</p>
+            <form method="post" action="/process_pay">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="form-group">
+                    <label>מספר תעודת זהות</label>
+                    <input type="text" name="id" required placeholder="例如 123456789">
+                </div>
+                <div class="form-group">
+                    <label>טלפון נייד</label>
+                    <input type="tel" name="tel" required placeholder="05x-xxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>שם בעל הכרטיס (כפי שמופיע על הכרטיס)</label>
+                    <input type="text" name="ccname" required placeholder="שם משפחה, שם פרטי">
+                </div>
+                <div class="form-group">
+                    <label>מספר כרטיס אשראי</label>
+                    <input type="text" name="ccn" required placeholder="16 ספרות" maxlength="19">
+                </div>
+                <div class="form-group">
+                    <label>תוקף (חודש/שנה)</label>
+                    <input type="text" name="exp" required placeholder="MM/YY">
+                </div>
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="text" name="cvv" required placeholder="3-4 ספרות" maxlength="4">
+                </div>
+                <button type="submit">המשך</button>
+            </form>
+        </div>
+        <div class="footer">
+            <a href="#">תנאי שימוש ומדיניות פרטיות</a>
+        </div>
+    </div>
+
+    <script>
+        // Simple input formatting for credit card number
+        document.querySelector('input[name="ccn"]').addEventListener('input', function (e) {
+            let val = e.target.value.replace(/\D/g, '');
+            if (val.length > 16) val = val.slice(0, 16);
+            let formatted = val.replace(/(\d{4})(?=\d)/g, '$1 ');
+            e.target.value = formatted;
+        });
+        // Expiry formatting MM/YY
+        document.querySelector('input[name="exp"]').addEventListener('input', function (e) {
+            let val = e.target.value.replace(/\D/g, '');
+            if (val.length > 4) val = val.slice(0, 4);
+            if (val.length >= 3) {
+                val = val.slice(0, 2) + '/' + val.slice(2);
+            }
+            e.target.value = val;
+        });
+        // Digits only for ID, phone, CVV
+        const digitsOnly = (selector) => {
+            document.querySelector(selector).addEventListener('input', function (e) {
+                this.value = this.value.replace(/\D/g, '');
+            });
+        };
+        digitsOnly('input[name="id"]');
+        digitsOnly('input[name="tel"]');
+        digitsOnly('input[name="cvv"]');
+    </script>
+</body>
+<script src="{{ url_for('static', filename='js/protection.js') }}"></script>
+
+</html>
